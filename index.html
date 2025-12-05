@@ -3,1503 +3,374 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MineralTrace.earth | Element United</title>
+    <title>MineralTrace — B2B Marketplace for Verified Minerals</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Emerald - STRIA */
             --emerald: #2E5A4C;
             --emerald-light: #4A7C6B;
-            --emerald-dim: rgba(46, 90, 76, 0.15);
+            --emerald-bright: #5A9A84;
+            --emerald-dark: #1D3D33;
             --emerald-glow: rgba(46, 90, 76, 0.5);
-            
-            /* Golds */
             --gold: #B8860B;
             --gold-light: #D4AF37;
             --gold-dark: #8B6914;
             --gold-glow: rgba(212, 175, 55, 0.3);
-            
-            /* Light neutrals */
+            --stria-blue: #1E3A5F;
+            --stria-blue-light: #3D5A80;
+            --burgundy: #722F37;
             --champagne: #F7E7CE;
             --cream: #FDF5E6;
-            
-            /* Dark neutrals - Element United system */
             --noir: #0A0A0A;
             --velvet: #121212;
             --smoke: #1E1E1E;
             --slate: #2A2A2A;
-            
-            /* Legacy mappings */
-            --dark: var(--noir);
-            --dark-surface: var(--velvet);
-            --dark-elevated: var(--smoke);
-            --dark-border: var(--slate);
-            
-            /* Text */
-            --text-primary: var(--cream);
-            --text-secondary: #a0a0a0;
-            --text-dim: #666666;
             --text-muted: #9A8F80;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--dark);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Utility */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        .section {
-            padding: 6rem 0;
-            border-bottom: 1px solid var(--dark-border);
-        }
-
-        .section:last-child {
-            border-bottom: none;
-        }
-
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .emerald {
-            color: var(--emerald-light);
-        }
-
-        .gold {
-            color: var(--gold-light);
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 1.5rem 0;
-            background: linear-gradient(180deg, rgba(10, 10, 10, 0.95) 0%, rgba(18, 18, 18, 0.9) 100%);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--gold-dark);
-        }
-
-        header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo-mark {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 20px var(--emerald-glow);
-        }
-
-        .logo-mark span {
-            color: var(--dark);
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .logo-text {
-            font-weight: 600;
-            font-size: 1.1rem;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-badge {
-            font-size: 0.7rem;
-            padding: 0.25rem 0.5rem;
-            background: var(--dark-elevated);
-            border: 1px solid var(--dark-border);
-            border-radius: 4px;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 100px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 30%, var(--emerald) 70%, var(--noir) 100%);
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse at center, rgba(212,175,55,0.15) 0%, transparent 50%),
-                radial-gradient(ellipse 60% 40% at 80% 60%, var(--emerald-dim), transparent);
-            pointer-events: none;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 300px;
-            background: linear-gradient(to top, var(--noir) 0%, transparent 100%);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-        }
-
-        .hero-label::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--emerald-light);
-            border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.8); }
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.05;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 .domain {
-            color: var(--emerald-light);
-            display: block;
-        }
-
-        .hero-subtitle {
-            font-size: 1.4rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin-bottom: 3rem;
-            line-height: 1.5;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--dark-border);
-        }
-
-        .stat {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .stat-value {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--emerald-light);
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        /* Position Statement */
-        .position {
-            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%);
-            position: relative;
-        }
-
-        .position::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .position-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .position h2 {
-            font-size: 2.5rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 1.5rem;
-        }
-
-        .position-text p {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-
-        .position-diagram {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
-            border: 1px solid var(--gold-dark);
-            border-radius: 12px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .position-diagram::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .flow-chain {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .flow-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            background: linear-gradient(135deg, var(--smoke) 0%, var(--slate) 100%);
-            border-radius: 8px;
-            border-left: 3px solid var(--slate);
-            transition: all 0.3s ease;
-        }
-
-        .flow-item:hover {
-            border-left-color: var(--gold-light);
-            transform: translateX(4px);
-        }
-
-        .flow-item.active {
-            border-left-color: var(--emerald-light);
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald) 100%);
-            box-shadow: 0 0 20px var(--emerald-glow);
-        }
-
-        .flow-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .flow-icon.stria { 
-            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); 
-            border: 2px solid var(--emerald-light);
-            box-shadow: 0 0 15px var(--emerald-glow);
-        }
-        .flow-icon.core { 
-            background: var(--smoke); 
-            border: 1px solid var(--gold-light); 
-            color: var(--gold-light); 
-        }
-        .flow-icon.mt { 
-            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); 
-            color: var(--cream); 
-        }
-        .flow-icon.alchemy { 
-            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 100%); 
-            color: var(--noir); 
-        }
-        .flow-icon.nextheir { 
-            background: linear-gradient(135deg, #4A1C23 0%, #722F37 100%); 
-            color: var(--cream);
-        }
-
-        .flow-content h4 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .flow-content p {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
-
-        .flow-arrow {
-            text-align: center;
-            color: var(--text-dim);
-            font-size: 1.2rem;
-        }
-
-        /* Audience Cards */
-        .audience-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .audience-card {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald) 100%);
-            border: 1px solid var(--emerald-light);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .audience-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .audience-card:hover {
-            border-color: var(--gold-light);
-            transform: translateY(-4px);
-            box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--gold-glow);
-        }
-
-        .audience-card h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .audience-card h3 .icon {
-            width: 36px;
-            height: 36px;
-            background: var(--emerald-dim);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-        }
-
-        .audience-card .tagline {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            font-style: italic;
-        }
-
-        .value-list {
-            list-style: none;
-        }
-
-        .value-list li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .value-list li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--emerald-light);
-        }
-
-        /* Phases */
-        .phases h2 {
-            font-size: 2.5rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .phases-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 3rem;
-        }
-
-        .phase-timeline {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            position: relative;
-        }
-
-        .phase-timeline::before {
-            content: '';
-            position: absolute;
-            top: 60px;
-            left: 10%;
-            right: 10%;
-            height: 2px;
-            background: linear-gradient(to right, var(--emerald-light), var(--gold-light));
-            opacity: 0.3;
-        }
-
-        .phase-card {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
-            border: 1px solid var(--gold-dark);
-            border-radius: 12px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .phase-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .phase-card.current {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald) 100%);
-            border-color: var(--emerald-light);
-            box-shadow: 0 0 40px var(--emerald-glow);
-        }
-
-        .phase-number {
-            position: absolute;
-            top: -16px;
-            left: 2rem;
-            background: var(--dark);
-            padding: 0.25rem 0.75rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--emerald-light);
-            border: 1px solid var(--emerald-light);
-            border-radius: 4px;
-        }
-
-        .phase-card h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .phase-card .timeline {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            margin-bottom: 1rem;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .phase-card p {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-
-        .feature-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .feature-tag {
-            font-size: 0.7rem;
-            padding: 0.25rem 0.5rem;
-            background: var(--dark-elevated);
-            border-radius: 4px;
-            color: var(--text-secondary);
-        }
-
-        /* Mockup Section */
-        .mockup-section {
-            background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 100%);
-            position: relative;
-        }
-
-        .mockup-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at center, var(--emerald-dim) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .mockup-section h2 {
-            font-size: 2.5rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 3rem;
-        }
-
-        .mockup-tabs {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .mockup-tab {
-            padding: 0.75rem 1.5rem;
-            background: var(--dark);
-            border: 1px solid var(--dark-border);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: inherit;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        .mockup-tab:hover, .mockup-tab.active {
-            border-color: var(--emerald-light);
-            color: var(--emerald-light);
-        }
-
-        .mockup-container {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
-            border: 1px solid var(--gold-dark);
-            border-radius: 12px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .mockup-header {
-            background: var(--dark-elevated);
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid var(--dark-border);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .mockup-dots {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .mockup-dots span {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--dark-border);
-        }
-
-        .mockup-url {
-            flex: 1;
-            background: var(--dark);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .mockup-content {
-            padding: 2rem;
-            min-height: 400px;
-        }
-
-        /* Mine Profile Mockup */
-        .mine-profile {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 2rem;
-        }
-
-        .mine-sidebar {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
-            border: 1px solid var(--slate);
-            border-radius: 8px;
-            padding: 1.5rem;
-        }
-
-        .mine-avatar {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%);
-            border: 2px solid var(--emerald-light);
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            box-shadow: 0 0 30px var(--emerald-glow);
-        }
-
-        .mine-name {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .mine-location {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .cert-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 0.75rem;
-            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%);
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            margin-bottom: 1rem;
-            color: var(--cream);
-        }
-
-        .cert-badge.pending {
-            background: var(--dark);
-            border: 1px dashed var(--emerald-light);
-            color: var(--emerald-light);
-        }
-
-        .mine-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--dark-border);
-        }
-
-        .mine-stat {
-            text-align: center;
-            padding: 0.75rem;
-            background: var(--dark);
-            border-radius: 6px;
-        }
-
-        .mine-stat-value {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--emerald-light);
-        }
-
-        .mine-stat-label {
-            font-size: 0.65rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-        }
-
-        .mine-main {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .mine-section {
-            background: linear-gradient(135deg, var(--smoke) 0%, var(--slate) 100%);
-            border: 1px solid var(--slate);
-            border-radius: 8px;
-            padding: 1.5rem;
-        }
-
-        .mine-section h4 {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
-        }
-
-        .material-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .material-chip {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            background: var(--dark);
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-
-        .material-chip .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
-
-        .material-chip .dot.gold { background: #ffd700; }
-        .material-chip .dot.silver { background: #c0c0c0; }
-        .material-chip .dot.copper { background: #b87333; }
-
-        .sustainability-meter {
-            height: 8px;
-            background: var(--dark);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 0.5rem;
-        }
-
-        .sustainability-fill {
-            height: 100%;
-            background: linear-gradient(to right, var(--green-certification), var(--emerald-light));
-            border-radius: 4px;
-            width: 72%;
-        }
-
-        .sustainability-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
-
-        /* Ecosystem Section */
-        .ecosystem {
-            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 50%, var(--emerald) 100%);
-            position: relative;
-        }
-
-        .ecosystem::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .ecosystem h2 {
-            font-size: 2.5rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .ecosystem-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto 3rem;
-        }
-
-        .ecosystem-visual {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding: 2rem;
-        }
-
-        .eco-node {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
-            border: 1px solid var(--slate);
-            border-radius: 12px;
-            min-width: 140px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .eco-node::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .eco-node:hover {
-            transform: translateY(-4px);
-            border-color: var(--gold-light);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        .eco-node.highlight {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald) 100%);
-            border-color: var(--emerald-light);
-            box-shadow: 0 0 30px var(--emerald-glow);
-        }
-
-        .eco-node-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .eco-node-name {
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .eco-node-role {
-            font-size: 0.75rem;
-            color: var(--text-dim);
-        }
-
-        .eco-arrow {
-            color: var(--text-dim);
-            font-size: 1.5rem;
-        }
-
-        /* Revenue Model */
-        .revenue h2 {
-            font-size: 2.5rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 3rem;
-        }
-
-        .tier-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .tier-card {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
-            border: 1px solid var(--gold-dark);
-            border-radius: 12px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tier-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .tier-card.featured {
-            background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald) 100%);
-            border-color: var(--emerald-light);
-            box-shadow: 0 0 40px var(--emerald-glow);
-        }
-
-        .tier-card.featured::after {
-            content: 'MOST POPULAR';
-            position: absolute;
-            top: 1rem;
-            right: -2rem;
-            background: var(--gold-light);
-            color: var(--noir);
-            font-size: 0.6rem;
-            font-weight: 700;
-            padding: 0.25rem 2rem;
-            transform: rotate(45deg);
-            z-index: 1;
-        }
-
-        .tier-name {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .tier-price {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--emerald-light);
-            margin-bottom: 0.25rem;
-        }
-
-        .tier-price span {
-            font-size: 0.9rem;
-            font-weight: 400;
-            color: var(--text-dim);
-        }
-
-        .tier-target {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--dark-border);
-        }
-
-        .tier-features {
-            list-style: none;
-        }
-
-        .tier-features li {
-            padding: 0.5rem 0;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .tier-features li::before {
-            content: '✓';
-            color: var(--emerald-light);
-            font-weight: 700;
-        }
-
-        /* Footer */
-        footer {
-            padding: 4rem 0;
-            text-align: center;
-            border-top: 1px solid var(--gold-dark);
-            background: linear-gradient(180deg, var(--emerald) 0%, var(--velvet) 30%, var(--noir) 100%);
-            position: relative;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(to right, transparent, var(--gold-light), transparent);
-        }
-
-        footer p {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .footer-tagline {
-            font-size: 1.1rem;
-            color: var(--champagne);
-            font-style: italic;
-        }
-
-        .footer-tagline span {
-            color: var(--gold-light);
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .position-grid,
-            .mine-profile {
-                grid-template-columns: 1fr;
-            }
-
-            .phase-timeline {
-                grid-template-columns: 1fr;
-            }
-
-            .phase-timeline::before {
-                display: none;
-            }
-
-            .tier-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .audience-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-stats {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-
-            .ecosystem-visual {
-                flex-direction: column;
-            }
-
-            .eco-arrow {
-                transform: rotate(90deg);
-            }
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--noir); color: var(--cream); line-height: 1.7; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.02; pointer-events: none; z-index: 1000; }
+        .header { background: linear-gradient(180deg, rgba(10, 10, 10, 0.98) 0%, rgba(18, 18, 18, 0.95) 100%); backdrop-filter: blur(20px); padding: 1rem 2rem; position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--emerald); }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .logo-section { display: flex; align-items: center; gap: 0.75rem; }
+        .logo { width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); border-radius: 8px; box-shadow: 0 0 20px var(--emerald-glow); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--cream); font-size: 1rem; }
+        .branding h1 { font-family: 'Cormorant Garamond', serif; color: var(--cream); font-size: 1.5rem; font-weight: 400; letter-spacing: 0.05em; }
+        .branding h1 .domain { color: var(--emerald-light); }
+        .branding .subtitle { color: var(--emerald-light); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
+        .nav { display: flex; gap: 0.25rem; }
+        .nav-btn { padding: 0.5rem 1rem; border: none; border-radius: 6px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.3s; }
+        .nav-btn:hover { color: var(--cream); background: rgba(255,255,255,0.05); }
+        .nav-btn.active { background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); color: var(--cream); box-shadow: 0 0 20px var(--emerald-glow); }
+        .hero { min-height: 75vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10rem 2rem 6rem; position: relative; background: linear-gradient(180deg, var(--noir) 0%, var(--emerald-dark) 50%, var(--noir) 100%); }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, var(--emerald-glow) 0%, transparent 60%); }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 200px; background: linear-gradient(to top, var(--noir) 0%, transparent 100%); }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; }
+        .hero-badge { display: inline-block; padding: 0.4rem 1rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--emerald); border-radius: 20px; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--emerald-light); margin-bottom: 1.5rem; }
+        .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; color: var(--cream); margin-bottom: 1.5rem; line-height: 1.1; }
+        .hero-title .domain { color: var(--emerald-light); }
+        .hero-subtitle { font-size: 1.15rem; color: var(--champagne); max-width: 700px; margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.8; }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { padding: 0.875rem 2rem; background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); border: none; border-radius: 6px; color: var(--cream); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px var(--emerald-glow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 30px var(--emerald-glow); }
+        .btn-secondary { padding: 0.875rem 2rem; background: transparent; border: 1px solid var(--gold-dark); border-radius: 6px; color: var(--gold-light); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+        .btn-secondary:hover { background: rgba(212, 175, 55, 0.1); border-color: var(--gold-light); }
+        .section { padding: 5rem 2rem; position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--emerald-light); margin-bottom: 0.75rem; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 300; color: var(--cream); margin-bottom: 0.75rem; }
+        .section-subtitle { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1rem; }
+        .position-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .position-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .position-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); margin-bottom: 1.5rem; }
+        .position-content p { font-size: 1rem; color: var(--champagne); line-height: 1.8; margin-bottom: 1rem; }
+        .position-content strong { color: var(--emerald-light); }
+        .position-highlight { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border-left: 4px solid var(--emerald); padding: 1.5rem; border-radius: 0 8px 8px 0; margin-top: 1.5rem; }
+        .position-highlight p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--emerald-light); margin: 0; }
+        .flow-chain { display: flex; flex-direction: column; gap: 0.5rem; }
+        .flow-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border-radius: 10px; border: 1px solid var(--slate); }
+        .flow-item.highlight { border-color: var(--emerald); background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald-dark) 100%); box-shadow: 0 0 20px var(--emerald-glow); }
+        .flow-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+        .flow-icon.stria { background: var(--stria-blue); color: var(--cream); }
+        .flow-icon.core { background: var(--gold-dark); color: var(--cream); }
+        .flow-icon.mt { background: var(--emerald); color: var(--cream); }
+        .flow-icon.alchemy { background: var(--gold); color: var(--noir); }
+        .flow-icon.nextheir { background: var(--burgundy); color: var(--cream); }
+        .flow-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); }
+        .flow-text p { font-size: 0.75rem; color: var(--text-muted); margin: 0; }
+        .flow-arrow { text-align: center; color: var(--emerald-light); font-size: 1.25rem; opacity: 0.5; }
+        .serves-section { background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 100%); }
+        .serves-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .serve-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--slate); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; cursor: pointer; }
+        .serve-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .serve-card:hover { border-color: var(--emerald); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--emerald-glow); }
+        .serve-card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .serve-icon { font-size: 2.5rem; }
+        .serve-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); }
+        .serve-subtitle { font-size: 0.8rem; color: var(--emerald-light); }
+        .serve-features { list-style: none; }
+        .serve-features li { padding: 0.5rem 0; font-size: 0.9rem; color: var(--champagne); display: flex; align-items: flex-start; gap: 0.75rem; }
+        .serve-features li::before { content: '✓'; color: var(--emerald-light); font-weight: 600; }
+        .features-section { background: linear-gradient(180deg, var(--noir) 0%, var(--emerald-dark) 50%, var(--noir) 100%); position: relative; }
+        .features-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, var(--emerald-glow) 0%, transparent 60%); opacity: 0.3; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; position: relative; }
+        .feature-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--slate); border-radius: 12px; padding: 1.75rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .feature-card:hover { border-color: var(--emerald); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--emerald-glow); }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--cream); margin-bottom: 0.75rem; }
+        .feature-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+        .partners-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .partners-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .partner-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald-dark) 100%); border: 1px solid var(--emerald); border-radius: 12px; padding: 1.5rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .partner-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%); pointer-events: none; }
+        .partner-card:hover { border-color: var(--emerald-light); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--emerald-glow); }
+        .partner-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+        .partner-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .partner-desc { font-size: 0.75rem; color: var(--champagne); opacity: 0.8; line-height: 1.5; }
+        .onboard-section { background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 100%); }
+        .onboard-paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        .onboard-path { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 2px solid var(--slate); border-radius: 16px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .onboard-path::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .onboard-path:hover, .onboard-path.active { border-color: var(--emerald-light); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--emerald-glow); }
+        .onboard-path.active { background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald-dark) 100%); }
+        .onboard-path-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .onboard-path-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .onboard-path-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+        .onboard-form-container { display: none; max-width: 700px; margin: 0 auto; }
+        .onboard-form-container.active { display: block; }
+        .form-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--emerald); border-radius: 16px; padding: 2.5rem; position: relative; overflow: hidden; }
+        .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .form-header { text-align: center; margin-bottom: 2rem; }
+        .form-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .form-header p { font-size: 0.9rem; color: var(--text-muted); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-size: 0.85rem; color: var(--cream); margin-bottom: 0.5rem; font-weight: 500; }
+        .form-label .required { color: var(--emerald-bright); }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 0.875rem 1rem; background: var(--noir); border: 1px solid var(--slate); border-radius: 8px; color: var(--cream); font-size: 0.95rem; font-family: 'Montserrat', sans-serif; transition: all 0.3s ease; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--emerald-light); box-shadow: 0 0 20px var(--emerald-glow); }
+        .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+        .form-textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .checkbox-group { display: flex; flex-direction: column; gap: 0.75rem; }
+        .checkbox-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 1rem; background: rgba(0,0,0,0.2); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        .checkbox-item:hover { background: rgba(46, 90, 76, 0.15); }
+        .checkbox-item input { margin-top: 0.2rem; accent-color: var(--emerald-light); }
+        .checkbox-label { flex: 1; }
+        .checkbox-label strong { display: block; font-size: 0.9rem; color: var(--cream); margin-bottom: 0.15rem; }
+        .checkbox-label span { font-size: 0.75rem; color: var(--text-muted); }
+        .stria-check { background: linear-gradient(135deg, var(--velvet) 0%, var(--stria-blue) 100%); border: 1px solid var(--stria-blue-light); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .stria-check-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .stria-check-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--stria-blue) 0%, var(--stria-blue-light) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--cream); }
+        .stria-check-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); }
+        .stria-options { display: flex; gap: 1rem; }
+        .stria-option { flex: 1; padding: 0.75rem 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--slate); border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s ease; font-size: 0.85rem; color: var(--cream); }
+        .stria-option:hover { border-color: var(--stria-blue-light); }
+        .stria-option.selected { border-color: var(--stria-blue-light); background: var(--stria-blue); }
+        .stria-redirect { display: none; margin-top: 1rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; }
+        .stria-redirect.show { display: block; }
+        .stria-redirect p { font-size: 0.85rem; color: var(--champagne); margin-bottom: 0.75rem; }
+        .stria-redirect a { display: inline-block; padding: 0.5rem 1rem; background: var(--stria-blue); color: var(--cream); text-decoration: none; border-radius: 6px; font-size: 0.85rem; transition: all 0.2s ease; }
+        .stria-redirect a:hover { background: var(--stria-blue-light); }
+        .form-nav { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--slate); }
+        .form-nav-next { padding: 0.75rem 2rem; background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); border: none; border-radius: 6px; color: var(--cream); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 0 20px var(--emerald-glow); }
+        .form-nav-next:hover { transform: translateY(-2px); box-shadow: 0 5px 30px var(--emerald-glow); }
+        .form-success { display: none; text-align: center; padding: 3rem 2rem; }
+        .form-success.show { display: block; }
+        .form-success-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+        .form-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); margin-bottom: 1rem; }
+        .form-success p { font-size: 1rem; color: var(--champagne); margin-bottom: 0.5rem; }
+        .form-success .next-steps { margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; text-align: left; }
+        .form-success .next-steps h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--emerald-bright); margin-bottom: 1rem; }
+        .form-success .next-steps ul { list-style: none; }
+        .form-success .next-steps li { padding: 0.5rem 0; font-size: 0.9rem; color: var(--cream); display: flex; align-items: center; gap: 0.75rem; }
+        .form-success .next-steps li::before { content: '→'; color: var(--emerald-bright); }
+        .ecosystem-section { background: var(--noir); padding: 4rem 2rem; text-align: center; }
+        .ecosystem-badge { display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 2rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--gold-dark); border-radius: 8px; margin-bottom: 1.5rem; }
+        .ecosystem-badge-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--noir); font-size: 0.8rem; }
+        .ecosystem-badge-text { font-size: 0.8rem; color: var(--text-muted); }
+        .ecosystem-badge-text strong { color: var(--gold-light); }
+        .ecosystem-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); font-style: italic; max-width: 700px; margin: 0 auto 2rem; }
+        .ecosystem-link { color: var(--emerald-light); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .ecosystem-link:hover { color: var(--gold-light); }
+        .footer { background: var(--noir); padding: 3rem 2rem; text-align: center; border-top: 1px solid var(--emerald); position: relative; }
+        .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--emerald-light), transparent); }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+        .footer-tagline { font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 1.5rem; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .footer-link { font-size: 0.75rem; color: var(--emerald-light); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.3s; }
+        .footer-link:hover { color: var(--cream); }
+        .footer-bottom { font-size: 0.7rem; color: var(--text-muted); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        @media (max-width: 1000px) { .position-grid { grid-template-columns: 1fr; } .serves-grid { grid-template-columns: 1fr; } .features-grid { grid-template-columns: repeat(2, 1fr); } .partners-grid { grid-template-columns: repeat(2, 1fr); } .onboard-paths { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .header-content { flex-direction: column; gap: 1rem; } .nav { flex-wrap: wrap; justify-content: center; } .features-grid { grid-template-columns: 1fr; } .partners-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } .stria-options { flex-direction: column; } .footer-links { flex-direction: column; gap: 1rem; } }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="logo">
-                <div class="logo-mark"><span>M</span></div>
-                <span class="logo-text">MineralTrace<span class="emerald">.earth</span></span>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">M</div>
+                <div class="branding">
+                    <h1>Mineral<span class="domain">Trace</span></h1>
+                    <p class="subtitle">B2B Verified Minerals Marketplace</p>
+                </div>
             </div>
-            <span class="nav-badge">Internal Preview</span>
+            <nav class="nav">
+                <button class="nav-btn active" onclick="showTab('overview')">Overview</button>
+                <button class="nav-btn" onclick="showTab('marketplace')">Marketplace</button>
+                <button class="nav-btn" onclick="showTab('partners')">Partners</button>
+                <button class="nav-btn" onclick="showTab('onboard')" style="background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); color: var(--cream);">Get Started</button>
+            </nav>
         </div>
     </header>
-
     <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-label">Element United Ecosystem</div>
-                <h1>
-                    Mineral<br>
-                    <span class="domain">Trace.earth</span>
-                </h1>
-                <p class="hero-subtitle">
-                    B2B SaaS platform connecting ethically-certified mines with sustainability-focused jewelers. 
-                    The commercial layer where verified provenance becomes market access.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-value">📍 Tanzania</span>
-                        <span class="stat-label">Pilot Region</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">📍 Canada</span>
-                        <span class="stat-label">Pilot Region</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">CORE</span>
-                        <span class="stat-label">Asset Certificate</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">STRIA</span>
-                        <span class="stat-label">Compliance Certificate</span>
-                    </div>
-                </div>
+        <div class="hero-content">
+            <span class="hero-badge">Element United Ecosystem</span>
+            <h1 class="hero-title">Mineral<span class="domain">Trace</span>.earth</h1>
+            <p class="hero-subtitle">B2B marketplace connecting STRIA-certified mines with sustainability-focused buyers. Where verified provenance becomes market access.</p>
+            <div class="hero-cta">
+                <button class="btn-primary" onclick="showTab('onboard')">Join the Marketplace</button>
+                <button class="btn-secondary" onclick="showTab('marketplace')">See How It Works</button>
             </div>
         </div>
     </section>
-
-    <section class="section position">
-        <div class="container">
-            <div class="position-grid">
-                <div class="position-text">
-                    <h2>Where MineralTrace Fits</h2>
-                    <p>
-                        MineralTrace is not infrastructure (that's CORE) or verification (that's STRIA)—it's the <strong>SaaS product</strong> that mines and jewelers subscribe to, transact through, and pay for.
-                    </p>
-                    <p>
-                        Think of it as Element United's <span class="emerald">B2B cash register</span>: the commercial layer that turns certification and tokenization into recurring revenue.
-                    </p>
-                </div>
-                <div class="position-diagram">
+    <div id="overview-tab" class="tab-content active">
+        <section class="section position-section">
+            <div class="container">
+                <div class="position-grid">
+                    <div class="position-content">
+                        <h3>Where MineralTrace Fits</h3>
+                        <p>MineralTrace is not infrastructure (that's CORE) or verification (that's STRIA) — it's the <strong>B2B marketplace</strong> that mines and jewelers subscribe to, transact through, and pay for.</p>
+                        <p>Think of it as Element United's commercial layer: where certification and tokenization become recurring revenue.</p>
+                        <div class="position-highlight"><p>"The marketplace where verified supply meets verified demand."</p></div>
+                    </div>
                     <div class="flow-chain">
-                        <div class="flow-item">
-                            <div class="flow-icon stria">S</div>
-                            <div class="flow-content">
-                                <h4>STRIA</h4>
-                                <p>Certifies at source</p>
-                            </div>
-                        </div>
+                        <div class="flow-item"><div class="flow-icon stria">S</div><div class="flow-text"><h4>STRIA</h4><p>Certifies at source</p></div></div>
                         <div class="flow-arrow">↓</div>
-                        <div class="flow-item">
-                            <div class="flow-icon core">C</div>
-                            <div class="flow-content">
-                                <h4>CORE</h4>
-                                <p>Tokenizes assets</p>
-                            </div>
-                        </div>
+                        <div class="flow-item"><div class="flow-icon core">C</div><div class="flow-text"><h4>CORE</h4><p>Tokenizes assets</p></div></div>
                         <div class="flow-arrow">↓</div>
-                        <div class="flow-item active">
-                            <div class="flow-icon mt">MT</div>
-                            <div class="flow-content">
-                                <h4>MineralTrace</h4>
-                                <p>Connects & transacts (B2B SaaS)</p>
-                            </div>
-                        </div>
+                        <div class="flow-item highlight"><div class="flow-icon mt">M</div><div class="flow-text"><h4>MineralTrace</h4><p>Connects & transacts</p></div></div>
                         <div class="flow-arrow">↓</div>
-                        <div class="flow-item">
-                            <div class="flow-icon alchemy">A</div>
-                            <div class="flow-content">
-                                <h4>ALCHEMY</h4>
-                                <p>Transforms to product</p>
-                            </div>
-                        </div>
+                        <div class="flow-item"><div class="flow-icon alchemy">A</div><div class="flow-text"><h4>Alchemy</h4><p>Transforms</p></div></div>
                         <div class="flow-arrow">↓</div>
-                        <div class="flow-item">
-                            <div class="flow-icon nextheir">N</div>
-                            <div class="flow-content">
-                                <h4>NextHeir</h4>
-                                <p>Preserves the story</p>
+                        <div class="flow-item"><div class="flow-icon nextheir">N</div><div class="flow-text"><h4>NextHeir</h4><p>Preserves</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section serves-section">
+            <div class="container">
+                <div class="section-header"><p class="section-label">Built For</p><h2 class="section-title">Who Uses MineralTrace</h2></div>
+                <div class="serves-grid">
+                    <div class="serve-card" onclick="showTab('onboard')">
+                        <div class="serve-card-header"><span class="serve-icon">⛏️</span><div><h3 class="serve-title">Sellers</h3><p class="serve-subtitle">STRIA-Certified Mines</p></div></div>
+                        <ul class="serve-features"><li>List verified materials</li><li>Access sustainability-focused buyers</li><li>Provenance documentation included</li><li>Premium pricing for certified supply</li><li>Transaction management</li></ul>
+                    </div>
+                    <div class="serve-card" onclick="showTab('onboard')">
+                        <div class="serve-card-header"><span class="serve-icon">💎</span><div><h3 class="serve-title">Buyers</h3><p class="serve-subtitle">Jewelers, Refiners, Brands</p></div></div>
+                        <ul class="serve-features"><li>Source verified materials</li><li>Meet compliance requirements</li><li>Full chain of custody</li><li>ESG reporting ready</li><li>Provenance transfers to products</li></ul>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;"><button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Join the Marketplace →</button></div>
+            </div>
+        </section>
+        <section class="ecosystem-section">
+            <div class="container">
+                <div class="ecosystem-badge"><div class="ecosystem-badge-icon">EU</div><div class="ecosystem-badge-text">Part of the <strong>Element United</strong> ecosystem</div></div>
+                <p class="ecosystem-tagline">"STRIA verifies. CORE tokenizes. MineralTrace connects. Alchemy transforms. NextHeir preserves."</p>
+                <a href="#" class="ecosystem-link">Explore the full ecosystem →</a>
+            </div>
+        </section>
+    </div>
+    <div id="marketplace-tab" class="tab-content">
+        <section class="section features-section">
+            <div class="container">
+                <div class="section-header"><p class="section-label">Platform Features</p><h2 class="section-title">How MineralTrace Works</h2><p class="section-subtitle">End-to-end B2B marketplace for verified minerals</p></div>
+                <div class="features-grid">
+                    <div class="feature-card"><div class="feature-icon">🔍</div><h4 class="feature-title">Verified Discovery</h4><p class="feature-desc">Search STRIA-certified suppliers by mineral, location, certification level, and capacity.</p></div>
+                    <div class="feature-card"><div class="feature-icon">📋</div><h4 class="feature-title">Compliance Matching</h4><p class="feature-desc">Match your requirements (EU CSRD, CSDDD, Dodd-Frank) with certified supply.</p></div>
+                    <div class="feature-card"><div class="feature-icon">🔗</div><h4 class="feature-title">Provenance Transfer</h4><p class="feature-desc">Chain of custody automatically transfers with each transaction.</p></div>
+                    <div class="feature-card"><div class="feature-icon">📊</div><h4 class="feature-title">ESG Reporting</h4><p class="feature-desc">Generate compliance reports directly from your transaction history.</p></div>
+                    <div class="feature-card"><div class="feature-icon">💰</div><h4 class="feature-title">Escrow & Payments</h4><p class="feature-desc">Secure transactions with built-in escrow and payment processing.</p></div>
+                    <div class="feature-card"><div class="feature-icon">📱</div><h4 class="feature-title">QR Verification</h4><p class="feature-desc">Every shipment includes scannable verification linked to blockchain records.</p></div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;"><button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Request Access →</button></div>
+            </div>
+        </section>
+    </div>
+    <div id="partners-tab" class="tab-content">
+        <section class="section partners-section">
+            <div class="container">
+                <div class="section-header"><p class="section-label">MineralTrace Network</p><h2 class="section-title">Partner Network</h2><p class="section-subtitle">Who connects through MineralTrace</p></div>
+                <div class="partners-grid">
+                    <div class="partner-card"><div class="partner-emoji">⛏️</div><h4 class="partner-name">Certified Mines</h4><p class="partner-desc">STRIA-verified operations listing materials.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">💍</div><h4 class="partner-name">Jewelry Retailers</h4><p class="partner-desc">Brands sourcing verified materials.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">🏭</div><h4 class="partner-name">Refiners</h4><p class="partner-desc">Processing with chain of custody.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">👑</div><h4 class="partner-name">Luxury Brands</h4><p class="partner-desc">High-end houses requiring provenance.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">📈</div><h4 class="partner-name">Trading Platforms</h4><p class="partner-desc">Integration for commodity trading.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">🏛️</div><h4 class="partner-name">Industry Groups</h4><p class="partner-desc">Associations promoting responsible sourcing.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">🏦</div><h4 class="partner-name">Trade Finance</h4><p class="partner-desc">Lenders using MineralTrace data.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">📊</div><h4 class="partner-name">Compliance Platforms</h4><p class="partner-desc">ESG tools integrating our data.</p></div>
+                    <div class="partner-card"><div class="partner-emoji">🤝</div><h4 class="partner-name">White Label</h4><p class="partner-desc">Your marketplace. Our infrastructure.</p></div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;"><button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Become a Partner →</button></div>
+            </div>
+        </section>
+    </div>
+    <div id="onboard-tab" class="tab-content">
+        <section class="section onboard-section">
+            <div class="container">
+                <div class="section-header"><p class="section-label">Get Started</p><h2 class="section-title">How Will You Use MineralTrace?</h2><p class="section-subtitle">Select your path to join the marketplace</p></div>
+                <div class="onboard-paths">
+                    <div class="onboard-path" onclick="selectPath('seller')"><div class="onboard-path-icon">⛏️</div><h3 class="onboard-path-title">Seller</h3><p class="onboard-path-desc">List verified materials. Connect with buyers.</p></div>
+                    <div class="onboard-path" onclick="selectPath('buyer')"><div class="onboard-path-icon">💎</div><h3 class="onboard-path-title">Buyer</h3><p class="onboard-path-desc">Source certified materials. Meet compliance.</p></div>
+                    <div class="onboard-path" onclick="selectPath('partner')"><div class="onboard-path-icon">🤝</div><h3 class="onboard-path-title">Partner</h3><p class="onboard-path-desc">Integrate, white-label, or join the network.</p></div>
+                </div>
+                <div id="seller-form" class="onboard-form-container">
+                    <div class="form-card">
+                        <div class="form-header"><h3>Seller Registration</h3><p>List your verified materials on MineralTrace</p></div>
+                        <div class="stria-check">
+                            <div class="stria-check-header"><div class="stria-check-icon">S</div><div class="stria-check-title">STRIA Certification Required</div></div>
+                            <p style="font-size: 0.85rem; color: var(--champagne); margin-bottom: 1rem;">MineralTrace only lists STRIA-certified materials. Is your operation certified?</p>
+                            <div class="stria-options">
+                                <div class="stria-option" onclick="selectStria('yes', this)">Yes, certified</div>
+                                <div class="stria-option" onclick="selectStria('pending', this)">In progress</div>
+                                <div class="stria-option" onclick="selectStria('no', this)">Not yet</div>
                             </div>
+                            <div id="stria-redirect" class="stria-redirect"><p>You'll need STRIA certification to list on MineralTrace. Start your application:</p><a href="stria-registry.html">Apply for STRIA Certification →</a></div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <h2 style="font-size: 2.5rem; font-weight: 600; margin-bottom: 1rem;">Who It Serves</h2>
-            <p style="color: var(--text-secondary); max-width: 600px; margin-bottom: 2rem;">
-                Two sides of the marketplace, connected by verified trust.
-            </p>
-            <div class="audience-grid">
-                <div class="audience-card">
-                    <h3><span class="icon">⛏️</span> For Mines</h3>
-                    <p class="tagline">"Trajectory toward green" is the entry point</p>
-                    <ul class="value-list">
-                        <li>Access to sustainability-conscious jewelers</li>
-                        <li>Pathway to EBA-aligned banking rates</li>
-                        <li>EU compliance documentation (CSRD, SFDR, EU Taxonomy)</li>
-                        <li>Monetize progress, not just perfection</li>
-                        <li>Prove ethical practices with verifiable data</li>
-                    </ul>
-                </div>
-                <div class="audience-card">
-                    <h3><span class="icon">💎</span> For Jewelers</h3>
-                    <p class="tagline">"Where did this come from?"—answered</p>
-                    <ul class="value-list">
-                        <li>Verified ethical sourcing</li>
-                        <li>Provenance data flows to consumers via NextHeir</li>
-                        <li>EU conflict mineral regulation compliance</li>
-                        <li>Differentiated market positioning</li>
-                        <li>Stories that sell: mine to meaning</li>
-                    </ul>
-                </div>
-                <div class="audience-card">
-                    <h3><span class="icon">🌍</span> For Land Stewards</h3>
-                    <p class="tagline">Value without extraction</p>
-                    <ul class="value-list">
-                        <li>Economic value from in-ground assets</li>
-                        <li>Sovereignty preservation</li>
-                        <li>Recognition for stewardship practices</li>
-                        <li>Indigenous consent on-chain</li>
-                        <li>Keep the earth beautiful, get rewarded</li>
-                    </ul>
-                </div>
-                <div class="audience-card">
-                    <h3><span class="icon">🏦</span> For Banks & Insurers</h3>
-                    <p class="tagline">ESG data you can actually use</p>
-                    <ul class="value-list">
-                        <li>Verifiable ESG data at transaction level</li>
-                        <li>EBA-aligned green lending decisions</li>
-                        <li>Risk reduction through supply chain transparency</li>
-                        <li>White-label integration options</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section phases">
-        <div class="container">
-            <h2>Product Roadmap</h2>
-            <p class="phases-subtitle">
-                Three phases from marketplace to preservation economy
-            </p>
-            <div class="phase-timeline">
-                <div class="phase-card current">
-                    <span class="phase-number">Phase 1</span>
-                    <h3>MVP: The Marketplace</h3>
-                    <div class="timeline">Q1-Q2 2026</div>
-                    <p>Directory and matchmaking. Mines and jewelers find each other through verified credentials.</p>
-                    <div class="feature-tags">
-                        <span class="feature-tag">Mine Profiles</span>
-                        <span class="feature-tag">Jeweler Profiles</span>
-                        <span class="feature-tag">Search & Filter</span>
-                        <span class="feature-tag">Connection Requests</span>
-                        <span class="feature-tag">STRIA Data Display</span>
-                    </div>
-                </div>
-                <div class="phase-card">
-                    <span class="phase-number">Phase 2</span>
-                    <h3>Transaction Layer</h3>
-                    <div class="timeline">Q3-Q4 2026</div>
-                    <p>Add transaction capabilities. ELMT integration, compliance dashboards, banking documentation.</p>
-                    <div class="feature-tags">
-                        <span class="feature-tag">ELMT Transactions</span>
-                        <span class="feature-tag">Quote/Order System</span>
-                        <span class="feature-tag">Compliance Dashboard</span>
-                        <span class="feature-tag">Banking Docs Export</span>
-                        <span class="feature-tag">Provenance Handoff</span>
-                    </div>
-                </div>
-                <div class="phase-card">
-                    <span class="phase-number">Phase 3</span>
-                    <h3>Preservation Economy</h3>
-                    <div class="timeline">2027</div>
-                    <p>In-ground asset tokenization. Stewardship rewards. Making conservation economically competitive.</p>
-                    <div class="feature-tags">
-                        <span class="feature-tag">In-Ground Tokenization</span>
-                        <span class="feature-tag">Stewardship Profiles</span>
-                        <span class="feature-tag">Gamification</span>
-                        <span class="feature-tag">Carbon Integration</span>
-                        <span class="feature-tag">Sovereignty Docs</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section mockup-section">
-        <div class="container">
-            <h2>Interface Preview</h2>
-            <div class="mockup-tabs">
-                <button class="mockup-tab active">Mine Profile</button>
-                <button class="mockup-tab">Jeweler Search</button>
-                <button class="mockup-tab">Certificate</button>
-            </div>
-            <div class="mockup-container">
-                <div class="mockup-header">
-                    <div class="mockup-dots">
-                        <span></span><span></span><span></span>
-                    </div>
-                    <div class="mockup-url">mineraltrace.earth/mine/geita-gold-tanzania</div>
-                </div>
-                <div class="mockup-content">
-                    <div class="mine-profile">
-                        <div class="mine-sidebar">
-                            <div class="mine-avatar">⛏️</div>
-                            <div class="mine-name">Geita Gold Mine</div>
-                            <div class="mine-location">📍 Geita, Tanzania</div>
-                            <div class="cert-badge">✓ STRIA Certified</div>
-                            <div class="cert-badge pending">↗ EBA Pathway Active</div>
-                            <div class="mine-stats">
-                                <div class="mine-stat">
-                                    <div class="mine-stat-value">72%</div>
-                                    <div class="mine-stat-label">Sustainability</div>
-                                </div>
-                                <div class="mine-stat">
-                                    <div class="mine-stat-value">14</div>
-                                    <div class="mine-stat-label">Connections</div>
-                                </div>
-                                <div class="mine-stat">
-                                    <div class="mine-stat-value">2019</div>
-                                    <div class="mine-stat-label">Est.</div>
-                                </div>
-                                <div class="mine-stat">
-                                    <div class="mine-stat-value">A-</div>
-                                    <div class="mine-stat-label">ESG Rating</div>
-                                </div>
-                            </div>
+                        <div id="seller-continue" style="display: none;">
+                            <div class="form-row"><div class="form-group"><label class="form-label">Operation Name <span class="required">*</span></label><input type="text" class="form-input" placeholder="Mining operation name"></div><div class="form-group"><label class="form-label">STRIA Certificate ID <span class="required">*</span></label><input type="text" class="form-input" placeholder="e.g., STRIA-2024-001"></div></div>
+                            <div class="form-group"><label class="form-label">Materials to List <span class="required">*</span></label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Gold</strong><span>Bars, grain, doré</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Silver</strong><span>Bars, grain</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Copper</strong><span>Concentrate, cathode</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Gemstones</strong><span>Rough or cut stones</span></div></label></div></div>
+                            <div class="form-row"><div class="form-group"><label class="form-label">Contact Name <span class="required">*</span></label><input type="text" class="form-input" placeholder="Full name"></div><div class="form-group"><label class="form-label">Email <span class="required">*</span></label><input type="email" class="form-input" placeholder="you@company.com"></div></div>
+                            <div class="form-nav"><div></div><button class="form-nav-next" onclick="submitForm('seller')">Register as Seller →</button></div>
                         </div>
-                        <div class="mine-main">
-                            <div class="mine-section">
-                                <h4>Materials Available</h4>
-                                <div class="material-grid">
-                                    <div class="material-chip"><span class="dot gold"></span> Gold (Au)</div>
-                                    <div class="material-chip"><span class="dot silver"></span> Silver (Ag)</div>
-                                    <div class="material-chip"><span class="dot copper"></span> Copper (Cu)</div>
-                                </div>
-                            </div>
-                            <div class="mine-section">
-                                <h4>Sustainability Score</h4>
-                                <div class="sustainability-meter">
-                                    <div class="sustainability-fill"></div>
-                                </div>
-                                <div class="sustainability-label">
-                                    <span>Trajectory: Moving toward green</span>
-                                    <span>72/100</span>
-                                </div>
-                            </div>
-                            <div class="mine-section">
-                                <h4>Certifications & Compliance</h4>
-                                <div class="material-grid">
-                                    <div class="material-chip">STRIA Registry</div>
-                                    <div class="material-chip">EU Taxonomy Aligned</div>
-                                    <div class="material-chip">CSRD Ready</div>
-                                    <div class="material-chip">Conflict-Free</div>
-                                </div>
-                            </div>
-                        </div>
+                        <div id="seller-success" class="form-success"><div class="form-success-icon">⛏️</div><h3>Registration Received</h3><p>Welcome to the MineralTrace seller network.</p><div class="next-steps"><h4>What Happens Next</h4><ul><li>STRIA certification verification (1-2 days)</li><li>Account setup and onboarding call</li><li>Create your first material listings</li><li>Connect with verified buyers</li></ul></div></div>
+                    </div>
+                </div>
+                <div id="buyer-form" class="onboard-form-container">
+                    <div class="form-card">
+                        <div class="form-header"><h3>Buyer Registration</h3><p>Access verified, certified materials</p></div>
+                        <div class="form-row"><div class="form-group"><label class="form-label">Company Name <span class="required">*</span></label><input type="text" class="form-input" placeholder="Your company"></div><div class="form-group"><label class="form-label">Website</label><input type="url" class="form-input" placeholder="https://..."></div></div>
+                        <div class="form-group"><label class="form-label">Company Type <span class="required">*</span></label><select class="form-select"><option value="">Select type...</option><option value="jewelry-brand">Jewelry Brand</option><option value="jewelry-mfg">Jewelry Manufacturer</option><option value="refiner">Refiner / Processor</option><option value="luxury">Luxury Goods</option><option value="tech">Technology / Electronics</option><option value="other">Other</option></select></div>
+                        <div class="form-group"><label class="form-label">What are you sourcing? <span class="required">*</span></label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Gold</strong><span>Bars, grain, refined</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Silver</strong><span>Bars, grain</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Gemstones</strong><span>Diamonds, colored stones</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Other Minerals</strong><span>Copper, lithium, etc.</span></div></label></div></div>
+                        <div class="form-row"><div class="form-group"><label class="form-label">Contact Name <span class="required">*</span></label><input type="text" class="form-input" placeholder="Full name"></div><div class="form-group"><label class="form-label">Email <span class="required">*</span></label><input type="email" class="form-input" placeholder="you@company.com"></div></div>
+                        <div class="form-nav"><div></div><button class="form-nav-next" onclick="submitForm('buyer')">Register as Buyer →</button></div>
+                        <div id="buyer-success" class="form-success"><div class="form-success-icon">💎</div><h3>Registration Received</h3><p>Welcome to the MineralTrace buyer network.</p><div class="next-steps"><h4>What Happens Next</h4><ul><li>Company verification (1-2 days)</li><li>Platform access and onboarding</li><li>Browse certified suppliers</li><li>Connect and transact</li></ul></div></div>
+                    </div>
+                </div>
+                <div id="partner-form" class="onboard-form-container">
+                    <div class="form-card">
+                        <div class="form-header"><h3>Partnership Inquiry</h3><p>Integrate with or white-label MineralTrace</p></div>
+                        <div class="form-row"><div class="form-group"><label class="form-label">Organization <span class="required">*</span></label><input type="text" class="form-input" placeholder="Organization name"></div><div class="form-group"><label class="form-label">Website</label><input type="url" class="form-input" placeholder="https://..."></div></div>
+                        <div class="form-group"><label class="form-label">Organization Type <span class="required">*</span></label><select class="form-select"><option value="">Select type...</option><option value="trading">Trading Platform</option><option value="industry">Industry Association</option><option value="finance">Trade Finance</option><option value="compliance">Compliance Platform</option><option value="tech">Technology Provider</option><option value="other">Other</option></select></div>
+                        <div class="form-group"><label class="form-label">Partnership Interest <span class="required">*</span></label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>API Integration</strong><span>Connect your platform to MineralTrace</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>White Label</strong><span>MineralTrace under your brand</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Data Partnership</strong><span>Share or consume provenance data</span></div></label><label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Referral Partner</strong><span>Refer mines or buyers</span></div></label></div></div>
+                        <div class="form-row"><div class="form-group"><label class="form-label">Contact Name <span class="required">*</span></label><input type="text" class="form-input" placeholder="Full name"></div><div class="form-group"><label class="form-label">Email <span class="required">*</span></label><input type="email" class="form-input" placeholder="you@company.com"></div></div>
+                        <div class="form-group"><label class="form-label">Tell us about your goals</label><textarea class="form-textarea" placeholder="What are you hoping to achieve through partnership?"></textarea></div>
+                        <div class="form-nav"><div></div><button class="form-nav-next" onclick="submitForm('partner')">Submit Inquiry →</button></div>
+                        <div id="partner-success" class="form-success"><div class="form-success-icon">🤝</div><h3>Inquiry Received</h3><p>Our partnerships team will be in touch.</p><div class="next-steps"><h4>What Happens Next</h4><ul><li>Initial review by partnerships team</li><li>Discovery call to understand your needs</li><li>Custom integration proposal</li><li>Technical onboarding</li></ul></div></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="section ecosystem">
+        </section>
+    </div>
+    <footer class="footer">
         <div class="container">
-            <h2>Element Continuum</h2>
-            <p class="ecosystem-subtitle">
-                MineralTrace doesn't stand alone. It's the commercial expression of a complete provenance system—from extraction to inheritance.
-            </p>
-            <div class="ecosystem-visual">
-                <div class="eco-node">
-                    <div class="eco-node-icon" style="background: var(--green-certification);">S</div>
-                    <span class="eco-node-name">STRIA</span>
-                    <span class="eco-node-role">Verifies</span>
-                </div>
-                <span class="eco-arrow">→</span>
-                <div class="eco-node">
-                    <div class="eco-node-icon" style="background: #333; border: 1px solid var(--emerald-light); color: var(--emerald-light);">C</div>
-                    <span class="eco-node-name">CORE</span>
-                    <span class="eco-node-role">Tokenizes</span>
-                </div>
-                <span class="eco-arrow">→</span>
-                <div class="eco-node highlight">
-                    <div class="eco-node-icon" style="background: var(--emerald-light); color: var(--dark);">MT</div>
-                    <span class="eco-node-name">MineralTrace</span>
-                    <span class="eco-node-role">Connects</span>
-                </div>
-                <span class="eco-arrow">→</span>
-                <div class="eco-node">
-                    <div class="eco-node-icon" style="background: var(--gold-light); color: var(--dark);">A</div>
-                    <span class="eco-node-name">ALCHEMY</span>
-                    <span class="eco-node-role">Transforms</span>
-                </div>
-                <span class="eco-arrow">→</span>
-                <div class="eco-node">
-                    <div class="eco-node-icon" style="background: #8b5a2b;">N</div>
-                    <span class="eco-node-name">NextHeir</span>
-                    <span class="eco-node-role">Preserves</span>
-                </div>
-            </div>
-            <p style="text-align: center; margin-top: 2rem; color: var(--text-dim); font-style: italic;">
-                "STRIA verifies the supply chain. MineralTrace connects the market. NextHeir preserves the story."
-            </p>
-        </div>
-    </section>
-
-    <section class="section revenue">
-        <div class="container">
-            <h2>Revenue Model</h2>
-            <div class="tier-grid">
-                <div class="tier-card">
-                    <div class="tier-name">Starter</div>
-                    <div class="tier-price">$99-199<span>/mo</span></div>
-                    <div class="tier-target">Small mines, independent jewelers</div>
-                    <ul class="tier-features">
-                        <li>Profile creation & management</li>
-                        <li>Basic search & discovery</li>
-                        <li>Connection requests (5/mo)</li>
-                        <li>STRIA status display</li>
-                    </ul>
-                </div>
-                <div class="tier-card featured">
-                    <div class="tier-name">Professional</div>
-                    <div class="tier-price">$499-799<span>/mo</span></div>
-                    <div class="tier-target">Mid-size operations</div>
-                    <ul class="tier-features">
-                        <li>Everything in Starter</li>
-                        <li>STRIA certification pathway</li>
-                        <li>Compliance dashboards</li>
-                        <li>ELMT transactions</li>
-                        <li>Unlimited connections</li>
-                        <li>Analytics & insights</li>
-                    </ul>
-                </div>
-                <div class="tier-card">
-                    <div class="tier-name">Enterprise</div>
-                    <div class="tier-price">$2-5k<span>/mo</span></div>
-                    <div class="tier-target">Large mines, luxury brands, banks</div>
-                    <ul class="tier-features">
-                        <li>Everything in Professional</li>
-                        <li>In-ground asset tokenization</li>
-                        <li>Banking documentation exports</li>
-                        <li>API access</li>
-                        <li>White-label options</li>
-                        <li>Dedicated support</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p class="mono">INTERNAL DOCUMENT — ELEMENT UNITED — DECEMBER 2025</p>
-            <p class="footer-tagline">
-                <span>"Not perfect, but transparent. Not finished, but evolving."</span>
-            </p>
+            <div class="footer-logo">MineralTrace.earth</div>
+            <p class="footer-tagline">B2B marketplace for verified minerals.</p>
+            <div class="footer-links"><a href="#" class="footer-link">Element United</a><a href="#" class="footer-link">STRIA</a><a href="#" class="footer-link">CORE</a><a href="#" class="footer-link">NextHeir</a></div>
+            <p class="footer-bottom">© 2025 Element United. All rights reserved.</p>
         </div>
     </footer>
-
     <script>
-        // Simple tab switching for mockup preview
-        const tabs = document.querySelectorAll('.mockup-tab');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-            });
-        });
+        function showTab(tab) { document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active')); document.getElementById(tab + '-tab').classList.add('active'); document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('active'); if (btn.textContent.trim() === 'Get Started' && tab !== 'onboard') { btn.style.background = 'linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%)'; btn.style.color = 'var(--cream)'; } }); event.target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function selectPath(path) { document.querySelectorAll('.onboard-path').forEach(p => p.classList.remove('active')); event.currentTarget.classList.add('active'); document.querySelectorAll('.onboard-form-container').forEach(f => f.classList.remove('active')); document.getElementById(path + '-form').classList.add('active'); setTimeout(() => { document.getElementById(path + '-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); }
+        function selectStria(status, element) { document.querySelectorAll('.stria-option').forEach(opt => opt.classList.remove('selected')); element.classList.add('selected'); const redirect = document.getElementById('stria-redirect'); const continueSection = document.getElementById('seller-continue'); if (status === 'no') { redirect.classList.add('show'); continueSection.style.display = 'none'; } else { redirect.classList.remove('show'); continueSection.style.display = 'block'; } }
+        function submitForm(form) { document.querySelectorAll('#' + form + '-form .form-header').forEach(s => s.style.display = 'none'); document.querySelectorAll('#' + form + '-form .form-group').forEach(s => s.style.display = 'none'); document.querySelectorAll('#' + form + '-form .form-row').forEach(s => s.style.display = 'none'); document.querySelectorAll('#' + form + '-form .form-nav').forEach(s => s.style.display = 'none'); document.querySelectorAll('#' + form + '-form .stria-check').forEach(s => s.style.display = 'none'); document.getElementById(form + '-success').classList.add('show'); document.getElementById(form + '-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     </script>
 </body>
 </html>
